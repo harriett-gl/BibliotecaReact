@@ -1,0 +1,218 @@
+/* --- ESTILOS GLOBALES Y LAYOUT --- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #334155;
+  margin: 0;
+}
+
+.biblioteca-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* --- HEADER Y BÚSQUEDA --- */
+.biblioteca-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 2rem;
+}
+
+.biblioteca-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  color: #1e293b;
+}
+
+.biblioteca-header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.search-container {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  font-size: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+/* --- FILTROS CON BOTONES --- */
+.filtros-container {
+  margin-bottom: 1.5rem;
+}
+
+.filtros-container h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.botones-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.filtro-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filtro-btn:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.filtro-btn.active {
+  background-color: #1e40af;
+  color: white;
+  border-color: #1e40af;
+}
+
+/* --- GRID DE LIBROS Y CONTADOR --- */
+.contador-resultados {
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+.lista-libros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* --- TARJETA DE LIBRO (CARD) --- */
+.card-libro {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-libro:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card-header, .card-content, .card-footer {
+  padding: 1.25rem;
+}
+
+.card-header {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.card-header h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.125rem;
+  color: #1e293b;
+}
+
+.card-header .autor {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.card-content {
+  flex-grow: 1;
+}
+
+.card-content p {
+  margin: 0 0 1rem 0;
+  line-height: 1.6;
+}
+
+.badge-tema {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 12px;
+}
+
+.card-footer {
+  background-color: #f8fafc;
+}
+
+.btn-recurso {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  text-align: center;
+  text-decoration: none;
+  background-color: white;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-recurso:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+/* --- COLORES DE TARJETAS  --- */
+/* CSS */
+.topic-css { background-color: #f0f9ff; border-left: 5px solid #3b82f6; }
+.topic-css .badge-tema { background-color: #dbeafe; color: #1e40af; }
+
+/* JavaScript */
+.topic-javascript { background-color: #fefce8; border-left: 5px solid #eab308; }
+.topic-javascript .badge-tema { background-color: #fef08a; color: #854d0e; }
+
+/* React */
+.topic-react { background-color: #ecfeff; border-left: 5px solid #06b6d4; }
+.topic-react .badge-tema { background-color: #cffafe; color: #0e7490; }
+
+/* --- ESTADO VACÍO --- */
+.estado-vacio {
+  grid-column: 1 / -1; /* Ocupa todo el ancho del grid */
+  text-align: center;
+  padding: 4rem 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+}
+.estado-vacio h3 { font-size: 1.25rem; }
+.estado-vacio p { color: #64748b; }
